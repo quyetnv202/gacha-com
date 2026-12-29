@@ -1,6 +1,6 @@
 # Gacha cơm tối
 
-Quay gacha ra mâm cơm tối cho 2 người trong 50 nghìn đồng, không tính gạo và gia vị. Có 25 món kèm hình vẽ và công thức nấu, cùng cô ca sĩ chibi vừa nhảy vừa hát.
+Quay gacha ra mâm cơm tối cho 2 người trong 50 nghìn đồng, không tính gạo và gia vị. Có 25 món kèm hình vẽ và công thức nấu, chọn bằng lồng cầu xổ số.
 
 Dùng tại: https://quyetnv202.github.io/gacha-com/
 
