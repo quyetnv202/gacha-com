@@ -6,4 +6,4 @@ Dùng tại: https://quyetnv202.github.io/gacha-com/
 
 Món tự thêm, ảnh tự chụp và lịch sử bữa ăn chỉ lưu trên máy người dùng.
 
-Phông chữ Paytone One và Nunito dùng theo giấy phép SIL OFL 1.1 (xem trong `fonts`).
+Phông chữ Playfair Display và Be Vietnam Pro dùng theo giấy phép SIL OFL 1.1 (xem trong `fonts`).

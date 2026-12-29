@@ -1,12 +1,12 @@
 /* Lưu app vào máy để dùng khi không có mạng. Đổi số phiên bản khi sửa fonts hoặc icons. */
-const PRE='gacha-com-', CACHE=PRE+'v2';
+const PRE='gacha-com-', CACHE=PRE+'v3';
 const FILES=['./','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
-  'fonts/nunito-latin-600-normal.woff2',
-  'fonts/nunito-latin-800-normal.woff2',
-  'fonts/nunito-vietnamese-600-normal.woff2',
-  'fonts/nunito-vietnamese-800-normal.woff2',
-  'fonts/paytone-one-latin-400-normal.woff2',
-  'fonts/paytone-one-vietnamese-400-normal.woff2'];
+  'fonts/be-vietnam-pro-latin-400-normal.woff2',
+  'fonts/be-vietnam-pro-latin-600-normal.woff2',
+  'fonts/be-vietnam-pro-vietnamese-400-normal.woff2',
+  'fonts/be-vietnam-pro-vietnamese-600-normal.woff2',
+  'fonts/playfair-display-latin-600-normal.woff2',
+  'fonts/playfair-display-vietnamese-600-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(PRE)&&n!=CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
