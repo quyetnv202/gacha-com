@@ -1,5 +1,5 @@
 /* Lưu app vào máy để dùng khi không có mạng. Đổi số phiên bản khi sửa fonts hoặc icons. */
-const PRE='gacha-com-', CACHE=PRE+'v1';
+const PRE='gacha-com-', CACHE=PRE+'v2';
 const FILES=['./','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
   'fonts/nunito-latin-600-normal.woff2',
   'fonts/nunito-latin-800-normal.woff2',
