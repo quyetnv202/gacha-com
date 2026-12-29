@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Gacha cơm tối</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Quay gacha ra mâm cơm tối trong 50k, kèm công thức nấu. Dùng được khi không có mạng.">
+<meta name="theme-color" content="#d2361f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gacha cơm">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"Paytone One";font-weight:400;font-display:swap;src:url(fonts/paytone-one-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Paytone One";font-weight:400;font-display:swap;src:url(fonts/paytone-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-vietnamese-600-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-vietnamese-800-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+:root{color-scheme:light;--red:#d2361f;--dark:#a92411;--cream:#fff5e2;--yolk:#ffc733;--ink:#3b120b;--leaf:#1d7044;--sky:#2b6cb0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;background:var(--red);overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,.big{font-family:"Paytone One",Nunito,system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:800 16px/1.15 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);border:0;border-radius:14px;min-height:46px;padding:8px 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{background:var(--yolk);font:400 22px/1 "Paytone One",Nunito,sans-serif;min-height:58px;border-radius:18px;box-shadow:0 5px 0 #c98a00}
+.go:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #c98a00}
+#app{position:relative;height:100%;overflow:hidden;background:var(--red);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.v{position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+@media(min-width:560px){body{display:grid;place-items:center;background:conic-gradient(#d2361f 25%,#e8705c 0 50%,#d2361f 0 75%,#f3b1a4 0) 0 0/72px 72px}#app{width:390px;height:min(800px,calc(100% - 32px));border-radius:44px;box-shadow:0 0 0 11px #241312,0 24px 50px rgba(60,10,0,.45)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+#spin{display:grid;grid-template-rows:auto minmax(170px,1fr) auto;color:#fff;overflow:hidden}
+#spin header{padding:calc(18px + env(safe-area-inset-top,0px)) 18px 0;text-align:center}
+#spin h1{font-size:clamp(30px,9vw,36px)}
+#today{margin:8px auto 0;display:block;min-height:44px;padding:6px 14px;font-size:14px;background:var(--dark);color:#fff}
+#mach{position:relative;display:grid;place-items:center;padding:6px 0 0}
+#mach::before{content:"";position:absolute;inset:78% 0 0;background:conic-gradient(#fff5e2 25%,#f3a597 0 50%,#fff5e2 0 75%,#e4604b 0) 50% 0/44px 44px}
+#mach svg{position:relative;height:100%;width:100%;display:block}
+#knob{cursor:pointer}
+#ctl{background:var(--cream);color:var(--ink);padding:12px 16px 16px;display:grid;gap:12px;position:relative}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.lb{display:block;font-size:14px;margin-bottom:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f3dfbd;border-radius:14px;padding:3px}
+.seg button{background:none;min-height:44px;padding:4px;border-radius:11px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:#f3dfbd;border-radius:14px;padding:3px;text-align:center}
+.step button{min-height:44px;padding:0;font-size:24px;background:#fff;border-radius:11px}
+.step .big{font-size:21px}
+#warn{margin:0;color:var(--dark);font-weight:800;text-align:center;font-size:15px}
+</style>
+<section id="spin" class="v" aria-label="Quay món">
+  <header><h1>Tối nay ăn gì?</h1><button id="today" hidden></button></header>
+  <div id="mach"><svg id="svg" viewBox="0 0 360 462" role="img" aria-label="Máy gacha hình nồi cơm, bên trong đầy viên món ăn">
+    <ellipse cx="180" cy="436" rx="150" ry="15" fill="#7d1a0b" opacity=".35"/>
+    <path d="M150 34q30-34 60 0" fill="none" stroke="#3b120b" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="180" cy="152" r="124" fill="#ffdcd2"/><circle cx="180" cy="152" r="124" fill="#fff" opacity=".35"/>
+    <g id="balls"></g>
+    <path d="M86 108q22-52 74-64" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".85"/><circle cx="78" cy="136" r="7" fill="#fff" opacity=".85"/>
+    <circle cx="180" cy="152" r="124" fill="none" stroke="#3b120b" stroke-width="7"/>
+    <path d="M62 236h236q26 0 28 26l6 118q2 50-46 50H74q-48 0-46-50l6-118q2-26 28-26Z" fill="#fff5e2" stroke="#3b120b" stroke-width="7"/>
+    <path d="M286 240h12q24 2 26 24l6 116q1 46-44 46h-22q40-6 38-50Z" fill="#efd7ae"/>
+    <rect x="44" y="226" width="272" height="30" rx="15" fill="#ffc733" stroke="#3b120b" stroke-width="7"/>
+    <circle cx="96" cy="334" r="17" fill="#ffab95"/><circle cx="264" cy="334" r="17" fill="#ffab95"/>
+    <g id="eyes" fill="#3b120b"><ellipse cx="104" cy="298" rx="10" ry="13"/><ellipse cx="256" cy="298" rx="10" ry="13"/><circle cx="108" cy="293" r="4" fill="#fff"/><circle cx="260" cy="293" r="4" fill="#fff"/></g>
+    <g id="knob"><circle cx="180" cy="312" r="37" fill="#d2361f" stroke="#3b120b" stroke-width="7"/><rect x="169" y="279" width="22" height="66" rx="11" fill="#fff5e2" stroke="#3b120b" stroke-width="6"/><circle cx="180" cy="291" r="4" fill="#d2361f"/></g>
+    <path id="mouth" fill="#3b120b"/><path id="tong" fill="#ff7f6b"/>
+    <g id="outs"></g>
+  </svg></div>
+  <div id="ctl">
+    <div class="two"><div><span class="lb">Mâm có</span><div class="seg" id="num"><button data-n="2">2 món</button><button data-n="3">3 món</button></div></div>
+    <div><span class="lb">Tiền chợ tối đa</span><div class="step"><button id="less" aria-label="Bớt 5 nghìn">−</button><span class="big" id="bud"></span><button id="more" aria-label="Thêm 5 nghìn">+</button></div></div></div>
+    <p id="warn" role="status" hidden></p>
+    <button class="go" id="go">Quay mâm cơm</button>
+  </div>
+</section>
+
+<style>
+#menu,#log{background:var(--cream);padding:calc(20px + env(safe-area-inset-top,0px)) 16px 28px}
+#menu h2,#log h2{font-size:30px}
+.note{margin:6px 0 14px;font-size:15px}
+.ty{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:19px}
+.ty::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--ink)}
+.th{width:54px;height:54px;flex:none}.th svg{display:block;width:100%;height:100%}
+.row>button:first-child{display:flex;gap:10px;align-items:center}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:10px;align-items:center;border-bottom:2px solid #f0dcb8;padding:4px 0}
+.row>button:first-child{background:none;text-align:left;padding:6px 0;border-radius:6px}
+.row small{display:block;font:600 14px/1.35 Nunito,sans-serif;margin-top:2px}
+.row.off>*:not(.sw){opacity:.45}
+.pr{font-weight:800;font-variant-numeric:tabular-nums}
+.sw{width:50px;min-height:44px;padding:0;background:none;display:grid;place-items:center}
+.sw i{display:block;width:46px;height:27px;border-radius:14px;background:#cdb48c;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true] i{background:var(--leaf)}.sw[aria-checked=true] i::after{transform:translateX(19px)}
+#form{position:absolute;inset:auto 0 0;z-index:9;background:var(--yolk);border-radius:26px 26px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;animation:up .25s}
+@keyframes up{from{transform:translateY(100%)}}
+#form label{display:grid;gap:3px;font-size:14px}
+#form input,#form select{font:600 16px Nunito,sans-serif;min-height:46px;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:100%}
+#form .act{display:flex;gap:8px;flex-wrap:wrap}#form .act button{flex:1}
+#form .ok{background:var(--ink);color:#fff}
+.day{border-bottom:2px solid #f0dcb8;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.day b{font-weight:800}.day span{grid-column:1/-1}
+</style>
+<section id="menu" class="v" hidden aria-label="Thực đơn"><h2>Thực đơn</h2><p class="note" id="mnote"></p><button id="add" class="go" style="width:100%;font-size:18px;min-height:50px">Thêm món</button><div id="list"></div></section>
+<section id="log" class="v" hidden aria-label="Đã nấu"><h2>Đã nấu</h2><p class="note">Món nấu trong 3 ngày gần nhất sẽ được né khi quay, nếu còn món khác vừa tiền.</p><div id="days"></div></section>
+
+<style>
+#res{position:absolute;inset:0;z-index:5;background:var(--yolk);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+#res h2{font-size:28px;text-align:center}
+#tray{position:relative;width:min(100%,38vh,320px);aspect-ratio:1;margin:0 auto;flex:none}
+#tray>svg{position:absolute;inset:0;width:100%;height:100%}
+.d{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%)}
+.d svg{display:block;width:100%;height:100%;overflow:visible}
+.d img,.th img,#rp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.d.new>svg,.d.new>img{animation:pop .5s var(--t) both cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.2)}}
+.d i{display:none}
+.d.new i{display:block;position:absolute;left:14%;width:72%;height:36%;border:4px solid var(--ink);animation:.55s var(--t) both}
+.d.new i:nth-of-type(1){top:14%;background:#fff;border-radius:200px 200px 0 0;animation-name:hi}
+.d.new i:nth-of-type(2){top:50%;background:var(--c);border-radius:0 0 200px 200px;animation-name:lo}
+@keyframes hi{to{transform:translate(-40%,-130%) rotate(-50deg);opacity:0}}@keyframes lo{to{transform:translate(40%,130%) rotate(50deg);opacity:0}}
+#rows{display:grid;gap:8px}
+.it{background:var(--cream);border-radius:16px;padding:8px 8px 8px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.it b{font:400 18px/1.15 "Paytone One",Nunito,sans-serif;display:block}.it small{font-size:14px;display:block;line-height:1.3}
+.how{background:none;padding:0;min-height:30px;font:600 14px Nunito,sans-serif;text-decoration:underline;border-radius:4px;position:relative}.how::after{content:"";position:absolute;inset:-26px -60px -8px -10px}
+.keep{min-width:78px;background:#f3dfbd;font-size:14px}.keep[aria-pressed=true]{background:var(--leaf);color:#fff}
+#sum{display:grid;gap:5px;font-weight:800}
+#bar{display:flex;height:20px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+#bar i{background:var(--c);border-right:3px solid var(--ink);transition:width .3s}#bar i:last-child{border-right-color:transparent}
+#res .act{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:auto}
+#res .act .go{background:var(--red);color:#fff;box-shadow:0 5px 0 #7d1a0b;font-size:20px}
+#res .act button{min-height:56px}
+#x{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top,0px));min-height:44px;background:none;padding:6px 8px}
+#shop{background:var(--cream);border-radius:18px;padding:6px 14px}
+#shop label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:2px solid #f0dcb8;cursor:pointer}
+#shop label:last-child{border:0}
+#shop input{width:24px;height:24px;accent-color:var(--leaf);flex:none;margin:0}
+#shop span::first-letter{text-transform:uppercase}
+#shop input:checked+span{text-decoration:line-through;opacity:.55}
+</style>
+<section id="res" class="v" hidden aria-label="Mâm cơm quay được">
+  <button id="x">Đóng</button><h2 id="rh" tabindex="-1" style="outline:0"></h2>
+  <div id="tray"></div>
+  <div id="sum"><span id="st"></span><div id="bar"></div></div>
+  <div id="rows"></div><div id="shop" hidden></div><div id="cook" hidden></div>
+  <div class="act" id="act1"><button id="re">Quay lại</button><button class="go" id="ok">Chốt, đi chợ!</button></div>
+  <div class="act" id="act2" style="grid-template-columns:1fr" hidden><button id="chg">Đổi mâm khác</button></div>
+</section>
+
+<style>
+#cook{display:grid;gap:8px}#cook h3{font-size:19px;margin-top:4px}#cook button{display:flex;align-items:center;gap:12px;text-align:left;padding:6px 12px}
+#rec{position:absolute;inset:0;z-index:7;background:var(--cream);animation:fade .2s}
+#rtop{position:relative;height:calc(246px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:grid;place-items:center;background:conic-gradient(#e4604b 25%,#f3a597 0 50%,#fff5e2 0 75%,#f3a597 0) 50% 0/52px 52px}
+#rp{width:204px;height:204px}#rp svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 0 rgba(90,20,5,.28))}
+#rec .fl{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));min-height:44px;box-shadow:0 0 0 3px var(--ink)}
+#rb{padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px));display:grid;gap:18px}#rb h2{font-size:29px}#rb h3{font-size:19px;margin-bottom:6px}
+#rf{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;font-weight:800;color:var(--dark)}
+#rb ul{margin:0;padding:0;list-style:none}#rb li{overflow-wrap:anywhere}#rb ul li{padding:7px 0;border-bottom:2px solid #f0dcb8}
+#rb ol{margin:0;padding:0;list-style:none;counter-reset:b;display:grid;gap:14px}
+#rb ol li{counter-increment:b;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px}
+#rb ol li::before{content:counter(b);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:400 18px "Paytone One",sans-serif}
+#rb p{margin:0}.pbtn{display:flex;flex-wrap:wrap;gap:8px}.pbtn>*{flex:1 1 140px}
+.pbtn label{position:relative;display:grid;place-items:center;text-align:center;font-weight:800;background:#f3dfbd;border-radius:14px;min-height:46px;padding:8px 12px;cursor:pointer}.pbtn button{background:#f3dfbd}
+.pbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#form{max-height:100%;overflow-y:auto}#form textarea{font:600 16px/1.4 Nunito,sans-serif;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;width:100%;color:var(--ink);background:#fff;resize:vertical}
+</style>
+<section id="rec" class="v" hidden aria-label="Công thức">
+  <div id="rtop"><div id="rp"></div><button class="fl" id="rx" style="left:12px">Đóng</button><button class="fl" id="redit" style="right:12px">Sửa món</button></div>
+  <div id="rb"><div><h2 id="rn" tabindex="-1" style="outline:0"></h2><p id="rf"></p></div><div><h3>Cần mua</h3><ul id="ri"></ul></div><div id="rgw"><h3>Gia vị có sẵn trong bếp</h3><p id="rg"></p></div><div><h3>Cách nấu</h3><ol id="rs"></ol><p id="rno" hidden>Món này chưa có cách nấu. Bấm “Sửa món” để ghi vào.</p></div>
+  <div class="pbtn"><label><input type="file" id="ph" accept="image/*"><span id="pht"></span></label><button id="phx" hidden>Dùng lại hình vẽ</button></div><p id="phm" role="status" hidden></p></div>
+</section>
+<form id="form" hidden autocomplete="off"><h3 id="fh" style="font-size:22px"></h3>
+  <label>Tên món<input id="fn" maxlength="50" required></label>
+  <div class="two"><label>Loại<select id="ft"><option value="man">Món mặn</option><option value="rau">Rau</option><option value="canh">Canh</option></select></label><label>Giá (nghìn đồng)<input id="fp" type="number" inputmode="numeric" min="1" max="999" required></label></div>
+  <label>Cần mua, cách nhau bằng dấu phẩy<input id="fi" maxlength="160"></label>
+  <label>Cách nấu, mỗi bước một dòng<textarea id="fs" rows="4" maxlength="3000"></textarea></label>
+  <div class="act"><button type="button" id="fd">Xoá món</button><button type="button" id="fc">Huỷ</button><button class="ok">Lưu</button></div></form>
+
+<style>
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));gap:4px}
+#tabs button{background:none;color:#f6d9cf;min-height:48px;padding:4px}
+@media(min-width:560px){#tabs{padding:6px 20px 14px}}
+#tabs [aria-current=page]{color:var(--ink);background:var(--yolk)}
+</style>
+<nav id="tabs"><button data-v="spin">Quay món</button><button data-v="menu">Thực đơn</button><button data-v="log">Đã nấu</button></nav>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={man:['Món mặn','#d2361f'],rau:['Rau','#1d7044'],canh:['Canh','#2b6cb0']};
+/* 25 món cho 2 người: id, tên, loại, giá (nghìn), cần mua, gia vị sẵn, phút, cách nấu */
+const SEED=[
+["m1", "Gà xào sả ớt", "man", 30, "300g đùi gà, 3 cây sả, 2 trái ớt", "tỏi, nước mắm, đường, hạt nêm, dầu ăn", 30, ["Gà chặt miếng nhỏ, ướp 1,5 muỗng canh nước mắm, 1 muỗng cà phê đường, nửa muỗng cà phê hạt nêm và một nửa phần sả băm trong 15 phút.", "Phi thơm tỏi với phần sả và ớt băm còn lại trên lửa vừa đến khi sả hơi vàng.", "Cho gà vào xào lửa lớn 5 phút cho săn và xém cạnh.", "Thêm 4 muỗng canh nước, đậy nắp nấu lửa vừa 10 phút đến khi gà chín hẳn, chỗ dày nhất không còn hồng.", "Mở nắp, đảo cho cạn sốt và áo đều miếng gà."]],
+["m2", "Chả rim cà chua", "man", 30, "150g chả lụa, 2 quả cà chua, hành lá", "tỏi, nước mắm, đường, tiêu, dầu ăn", 20, ["Chả cắt lát dày cỡ 1cm. Cà chua băm nhỏ.", "Chiên sơ hai mặt chả cho vàng nhẹ rồi để riêng.", "Phi tỏi, cho cà chua vào xào mềm cùng chút muối đến khi ra nước sốt.", "Nêm 1 muỗng canh nước mắm, 1 muỗng cà phê đường, 4 muỗng canh nước.", "Cho chả vào rim lửa nhỏ 6 đến 8 phút cho sệt lại, rắc hành lá và tiêu."]],
+["m3", "Thịt luộc chấm mắm", "man", 35, "200g thịt ba chỉ, 1 trái dưa leo, 1 trái ớt, 1 trái chanh", "nước mắm, đường, tỏi, muối, hành tím", 35, ["Rửa thịt, để nguyên miếng. Đun nước ngập thịt với nửa muỗng cà phê muối và 1 củ hành tím đập dập.", "Nước sôi thì thả thịt vào, sôi lại thì hạ lửa nhỏ, luộc 20 đến 25 phút, hớt bọt.", "Xiên đũa vào chỗ dày nhất, nước chảy ra trong là chín. Tắt bếp, ngâm thêm 5 phút.", "Vớt ra để nguội bớt rồi thái lát mỏng cho khỏi nát.", "Pha mắm: 2 muỗng canh nước mắm, 1 muỗng canh đường, 1 muỗng canh nước cốt chanh, 2 muỗng canh nước ấm, tỏi ớt băm. Ăn kèm dưa leo."]],
+["m4", "Lòng mề xào mướp", "man", 25, "200g lòng mề gà, 1 trái mướp hương, hành lá", "tỏi, muối, giấm, nước mắm, hạt nêm, tiêu, dầu ăn", 30, ["Bóp lòng mề với muối và giấm, rửa lại nhiều lần cho sạch. Mề khứa vảy rồi thái miếng, lòng cắt khúc.", "Ướp với 2 muỗng cà phê nước mắm, nửa muỗng cà phê hạt nêm và tiêu trong 10 phút.", "Mướp gọt vỏ, cắt miếng vát dày cỡ 1cm.", "Phi tỏi, xào lòng mề lửa lớn 6 đến 8 phút đến khi chín kỹ, trút ra dĩa.", "Vẫn chảo đó xào mướp 2 đến 3 phút cho vừa mềm, trút lòng mề vào đảo đều, thêm hành lá."]],
+["m5", "Thịt kho trứng", "man", 35, "160g thịt ba chỉ, 3 trứng gà", "nước mắm, đường, tỏi, hành tím, tiêu", 60, ["Trứng luộc 10 phút, bóc vỏ. Thịt cắt miếng vuông cỡ 3cm.", "Ướp thịt với 1,5 muỗng canh nước mắm, 2 muỗng cà phê đường, tỏi và hành băm trong 15 phút.", "Thắng 1 muỗng canh đường trên lửa nhỏ đến màu cánh gián, cho thịt vào đảo săn.", "Đổ nước xâm xấp, thịt sôi thì hạ lửa nhỏ, hớt bọt, kho 25 phút.", "Cho trứng vào kho thêm 15 phút, nêm lại cho vừa rồi rắc tiêu."]],
+["m6", "Thịt bằm sốt cà chua", "man", 27, "150g thịt heo xay, 3 quả cà chua, hành lá", "tỏi, nước mắm, đường, tiêu, dầu ăn", 20, ["Ướp thịt với 2 muỗng cà phê nước mắm và chút tiêu trong 10 phút. Cà chua băm nhỏ.", "Phi tỏi, cho thịt vào xào tơi trên lửa lớn đến khi không còn màu hồng, trút ra.", "Xào cà chua với chút muối đến khi nhuyễn thành sốt.", "Cho thịt lại vào, thêm 2 muỗng cà phê nước mắm, 1 muỗng cà phê đường và 4 muỗng canh nước.", "Nấu lửa nhỏ 5 đến 7 phút cho sệt, rắc hành lá."]],
+["m7", "Thịt bằm cuộn lá lốt", "man", 28, "170g thịt heo xay, 1 bó lá lốt", "hành tím, tỏi, nước mắm, đường, tiêu, dầu ăn", 35, ["Trộn thịt với hành tỏi băm, 1 muỗng canh nước mắm, 1 muỗng cà phê đường, tiêu và 1 muỗng cà phê dầu ăn. Để 10 phút.", "Lá lốt rửa sạch, lau khô, để lại một đoạn cuống dài.", "Đặt thịt lên mặt nhám của lá, cuộn chặt tay rồi ghim cuống vào thân cuộn.", "Chiên với ít dầu ở lửa vừa nhỏ, đặt mép cuộn úp xuống trước, trở đều 10 đến 12 phút.", "Cắt thử một cuộn, thịt bên trong không còn hồng là được."]],
+["m8", "Cá basa kho tiêu", "man", 28, "300g cá basa cắt khúc, 1 trái ớt, hành lá", "nước mắm, đường, tỏi, hành tím, tiêu, muối", 40, ["Chà cá với muối rồi rửa sạch cho bớt nhớt, để ráo.", "Ướp cá với 2 muỗng canh nước mắm, 1 muỗng canh đường, tỏi hành băm và nửa muỗng cà phê tiêu trong 15 phút.", "Thắng 1 muỗng canh đường đến màu cánh gián, xếp cá vào, đổ nước ướp và thêm nửa chén nước.", "Kho lửa nhỏ 20 phút, lật cá nhẹ tay một lần.", "Nước kho sệt lại thì thêm tiêu, ớt và hành lá."]],
+["m9", "Cánh gà chiên nước mắm", "man", 34, "350g cánh gà, 1 trái ớt", "tỏi, nước mắm, đường, dầu ăn", 35, ["Cánh gà rửa sạch, lau thật khô cho đỡ bắn dầu, chặt đôi ở khớp.", "Chiên lửa vừa 12 đến 15 phút, trở đều đến khi vàng giòn và chín kỹ, thịt sát xương không còn hồng.", "Khuấy tan 2 muỗng canh nước mắm, 1,5 muỗng canh đường và 2 muỗng canh nước.", "Gạn bớt dầu, phi tỏi ớt băm rồi đổ nước mắm vào nấu sôi cho hơi sệt.", "Cho gà vào đảo nhanh 1 đến 2 phút cho áo đều sốt."]],
+["m10", "Đậu hũ chiên sả ớt", "man", 13, "3 miếng đậu hũ, 3 cây sả, 1 trái ớt", "muối, hạt nêm, nước mắm, dầu ăn", 25, ["Đậu hũ thấm khô, cắt miếng vuông vừa ăn.", "Sả và ớt băm nhỏ, trộn nửa muỗng cà phê muối và nửa muỗng cà phê hạt nêm.", "Chiên đậu lửa vừa đến khi vàng đều các mặt, vớt ra.", "Chừa lại 1 muỗng canh dầu, phi sả ớt lửa nhỏ cho thơm vàng.", "Cho đậu vào đảo nhẹ tay 1 đến 2 phút. Chấm nước mắm hoặc nước tương."]],
+["m11", "Trứng chiên hành", "man", 13, "4 trứng gà, hành lá", "nước mắm, tiêu, dầu ăn", 10, ["Đập trứng ra tô, thêm hành lá cắt nhỏ, 2 muỗng cà phê nước mắm, tiêu và 1 muỗng canh nước.", "Đánh đều đến khi nổi bọt nhẹ.", "Làm nóng 2 muỗng canh dầu, đổ trứng vào, vặn lửa vừa nhỏ.", "Chiên 3 phút cho mặt dưới vàng, lật lại chiên thêm 2 phút cho chín hẳn."]],
+["m12", "Cá nục sốt cà", "man", 26, "3 con cá nục, 2 quả cà chua, hành lá, 1 trái ớt", "tỏi, nước mắm, đường, tiêu, dầu ăn", 35, ["Cá làm sạch ruột và mang, rửa với nước muối, lau thật khô.", "Chiên cá lửa vừa mỗi mặt 4 đến 5 phút cho vàng, vớt ra.", "Phi tỏi, xào cà chua băm cho nhuyễn, nêm 1,5 muỗng canh nước mắm và 2 muỗng cà phê đường.", "Thêm nửa chén nước, sôi thì cho cá vào rim lửa nhỏ 10 phút, trở cá một lần.", "Rắc hành lá, ớt và tiêu."]],
+["m13", "Tép rang hành", "man", 28, "150g tép tươi, hành lá", "hành tím, nước mắm, đường, tiêu, dầu ăn", 15, ["Tép cắt râu, rửa sạch, để thật ráo.", "Phi hành tím thơm, cho tép vào rang lửa lớn 3 phút đến khi chuyển đỏ.", "Nêm 1 muỗng canh nước mắm, 2 muỗng cà phê đường.", "Rang tiếp 3 đến 4 phút cho cạn nước và bám màu, rắc hành lá và tiêu."]],
+["r1", "Rau muống xào tỏi", "rau", 13, "1 bó rau muống", "tỏi, muối, hạt nêm, dầu ăn", 12, ["Nhặt rau, rửa sạch, để ráo. Tỏi băm nhiều một chút.", "Chần rau trong nước sôi có chút muối 30 giây, vớt ra xả nước lạnh.", "Phi nửa phần tỏi trên lửa lớn, cho rau vào đảo nhanh 2 phút.", "Nêm nửa muỗng cà phê hạt nêm, cho phần tỏi còn lại vào, đảo đều rồi tắt bếp."]],
+["r2", "Cải ngọt luộc", "rau", 12, "1 bó cải ngọt", "muối, nước tương hoặc nước mắm", 8, ["Cải rửa sạch, cắt khúc 5cm, để riêng phần cọng và lá.", "Đun sôi nồi nước với nửa muỗng cà phê muối.", "Cho cọng vào trước 1 phút, rồi cho lá vào luộc thêm 1 phút, mở nắp cho rau xanh.", "Vớt ra dĩa, chấm nước tương hoặc nước mắm. Nước luộc nêm lại làm canh được."]],
+["r3", "Đậu que xào tỏi", "rau", 9, "250g đậu que", "tỏi, muối, hạt nêm, dầu ăn", 15, ["Đậu que tước xơ hai bên, rửa sạch, cắt khúc xéo.", "Chần đậu trong nước sôi 2 phút, vớt ra để ráo.", "Phi tỏi, xào đậu lửa lớn 4 đến 5 phút cho chín hẳn.", "Nêm nửa muỗng cà phê hạt nêm và chút muối, đảo đều."]],
+["r4", "Su su xào tỏi", "rau", 9, "2 trái su su", "tỏi, muối, hạt nêm, dầu ăn", 15, ["Su su gọt vỏ dưới vòi nước cho đỡ mủ, bỏ hột, cắt sợi.", "Phi thơm tỏi, cho su su vào xào lửa lớn 3 phút.", "Thêm 2 muỗng canh nước, nêm nửa muỗng cà phê hạt nêm.", "Đảo thêm 2 phút đến khi su su trong lại mà còn giòn."]],
+["r5", "Bắp cải luộc", "rau", 8, "Nửa cái bắp cải", "muối, nước mắm", 10, ["Tách từng lá, rửa sạch, xé miếng vừa ăn.", "Đun sôi nước với nửa muỗng cà phê muối, cho bắp cải vào.", "Luộc 3 đến 4 phút cho vừa mềm rồi vớt ra.", "Chấm nước mắm tỏi ớt, có trứng luộc dầm vào càng ngon."]],
+["r6", "Giá xào hẹ", "rau", 8, "200g giá đỗ, 1 bó hẹ", "tỏi, muối, hạt nêm, dầu ăn", 10, ["Giá và hẹ rửa sạch, để ráo. Hẹ cắt khúc 4cm.", "Phi tỏi trên lửa lớn, cho giá vào đảo nhanh 2 phút.", "Cho hẹ vào, nêm một phần ba muỗng cà phê muối và chút hạt nêm.", "Đảo thêm 1 phút cho giá chín tới rồi tắt bếp liền để không ra nước."]],
+["c1", "Canh bí nấu thịt bằm", "canh", 18, "400g bí xanh hoặc bí đỏ, 80g thịt heo xay, hành lá", "hành tím, muối, hạt nêm, tiêu", 20, ["Bí gọt vỏ, bỏ ruột, cắt miếng vừa ăn. Thịt ướp chút hạt nêm và tiêu.", "Phi hành tím, cho thịt vào xào săn.", "Đổ 700ml nước vào, đun sôi, hớt bọt cho trong.", "Cho bí vào nấu 7 đến 10 phút, bí đỏ thì lâu hơn chút, đến khi mềm.", "Nêm muối và hạt nêm, rắc hành lá, tiêu."]],
+["c2", "Canh cà chua trứng", "canh", 11, "2 quả cà chua, 2 trứng gà, hành lá", "hành tím, muối, hạt nêm, tiêu, dầu ăn", 15, ["Cà chua cắt múi cau. Trứng đánh tan.", "Phi hành tím, xào cà chua 2 phút cho ra màu.", "Đổ 700ml nước vào nấu sôi 5 phút, nêm muối và hạt nêm.", "Vặn lửa nhỏ, rót trứng từ từ thành dòng và khuấy nhẹ cho nổi vân. Đợi trứng chín hẳn.", "Tắt bếp, rắc hành lá và tiêu."]],
+["c3", "Canh mồng tơi tép khô", "canh", 13, "1 bó mồng tơi, 20g tép khô", "hành tím, muối, hạt nêm", 15, ["Tép khô rửa sạch, ngâm 5 phút cho mềm.", "Mồng tơi nhặt lá và ngọn non, rửa sạch.", "Phi hành tím với tép cho thơm, đổ 700ml nước vào nấu sôi 5 phút.", "Cho rau vào, sôi lại 1 đến 2 phút, nêm vừa ăn rồi tắt bếp."]],
+["c4", "Canh rong biển đậu hũ", "canh", 12, "10g rong biển khô nấu canh, 1 miếng đậu hũ, hành lá", "tỏi, muối, hạt nêm, dầu mè", 15, ["Ngâm rong biển 10 phút cho nở, rửa lại, cắt khúc.", "Phi tỏi, xào rong biển 1 phút.", "Đổ 700ml nước vào nấu sôi 7 phút.", "Cho đậu hũ cắt khối vào nấu thêm 3 phút. Nêm nhạt tay vì rong biển đã mặn sẵn.", "Rắc hành lá, nhỏ vài giọt dầu mè."]],
+["c5", "Canh khoai mỡ", "canh", 12, "300g khoai mỡ, ngò gai", "hành tím, muối, hạt nêm, tiêu, dầu ăn", 25, ["Mang bao tay gọt vỏ khoai cho đỡ ngứa, rửa sạch rồi nạo hoặc băm nhuyễn.", "Phi hành tím, đổ 700ml nước vào đun sôi.", "Cho khoai vào từ từ, khuấy đều tay cho không vón cục.", "Nấu lửa vừa 10 phút đến khi khoai chín, canh sánh lại.", "Nêm muối và hạt nêm, rắc ngò gai và tiêu."]],
+["c6", "Canh rau ngót thịt bằm", "canh", 18, "1 bó rau ngót, 80g thịt heo xay", "hành tím, nước mắm, muối, hạt nêm", 15, ["Rau ngót tuốt lấy lá, rửa sạch rồi vò nhẹ cho mau mềm.", "Phi hành tím, xào thịt cho săn, nêm 1 muỗng cà phê nước mắm.", "Đổ 700ml nước vào nấu sôi, hớt bọt.", "Cho rau vào nấu 4 đến 5 phút cho mềm, nêm lại rồi tắt bếp."]]
+].map(([id,n,t,p,i,g,m,s])=>({id,n,t,p,i,g,m,s,on:true}));
+
+const KEY='gacha-com-v1';let S={n:2,b:50,log:[],dishes:null};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+/* bản cũ chỉ có món mẫu: thay bằng 25 món mới, giữ lại món người dùng tự thêm */
+if(S.v!=2){const u=(S.dishes||[]).filter(d=>String(d.id)[0]=='u');S.dishes=u.length?[...SEED.map(d=>({...d})),...u]:null;S.v=2}
+let PH={};try{PH=JSON.parse(localStorage.getItem('gacha-com-anh')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const D=()=>S.dishes||SEED,own=()=>S.dishes||(S.dishes=SEED.map(d=>({...d})));
+const day=(k=0)=>{const d=new Date;d.setDate(d.getDate()-k);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const total=a=>a.reduce((s,d)=>s+d.p,0),pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- vẽ món nhìn từ trên xuống ---------- */
+function rng(s){let a=7;for(const c of s)a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function art(d){
+  const R=rng(d.n),n=d.n.toLowerCase(),has=r=>r.test(n),K='stroke="#3b120b" stroke-width="2.2" stroke-linejoin="round"';let s='';
+  const pt=r=>{const a=R()*6.283,q=Math.sqrt(R())*r;return[50+Math.cos(a)*q,50+Math.sin(a)*q]};
+  const many=(k,r,f)=>{for(let i=0;i<k;i++){const[x,y]=pt(r);s+=f(x,y,R()*360,i)}};
+  const green=(k,r=26)=>many(k,r,(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#3f9b4f" stroke-width="2"/>`);
+  if(d.t=='canh'){
+    const c=has(/bí đỏ|cà rốt/)?['#f0a13a','#e06a14']:has(/cà chua|chua|kim chi/)?['#f08a4a','#d2361f']:has(/khoai mỡ/)?['#b58bd0','#8a5bb0']:has(/rong biển/)?['#b9cc9a','#24513a']:has(/bí/)?['#d3dfa0','#9cbb62']:['#a5c96f','#2f8544'];
+    s+=`<circle cx="50" cy="50" r="47" fill="#fff" ${K}/><circle cx="50" cy="50" r="41" fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 4"/><circle cx="50" cy="50" r="36" fill="${c[0]}" ${K}/><path d="M22 40q8-16 24-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`;
+    if(has(/rong biển/)){many(9,24,(x,y,a)=>`<path d="M${x-13} ${y}q6-9 13 0t13 0" stroke="#1d3d2c" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`)}
+    else if(has(/mồng tơi|rau ngót|cải|rau/))many(has(/ngót/)?22:13,25,(x,y,a,i)=>{const w=has(/ngót/)?6:11;return`<path d="M${x-w} ${y}q${w}-${w} ${2*w} 0q-${w} ${w}-${2*w} 0" fill="${i%2?'#2f8544':'#1f6636'}" stroke="#164a27" stroke-width="1.2" transform="rotate(${a} ${x} ${y})"/>`});
+    else if(has(/bí/)&&!has(/bí đỏ/))[[34,36],[54,31],[70,45],[30,56],[50,52],[66,66],[44,71]].forEach(([x,y])=>s+=`<g transform="rotate(${R()*60-30} ${x} ${y})"><rect x="${x-9}" y="${y-7}" width="18" height="14" rx="4" fill="#e6f3c4" stroke="#7da04c" stroke-width="1.6"/><path d="M${x-7} ${y+5}h14" stroke="#5f9a3e" stroke-width="3"/></g>`);
+    else many(9,25,(x,y,a,i)=>i%2?`<rect x="${x-6}" y="${y-5}" width="12" height="10" rx="3" fill="${c[1]}" transform="rotate(${a} ${x} ${y})"/>`:`<path d="M${x-8} ${y}q8-9 16 0q-8 9-16 0" fill="${c[1]}" transform="rotate(${a} ${x} ${y})"/>`);
+    if(has(/trứng/))many(5,22,(x,y,a)=>`<path d="M${x-8} ${y}q4-7 9-3t9 3q-6 8-18 0" fill="#ffe184" transform="rotate(${a} ${x} ${y})"/>`);
+    if(has(/đậu/))many(5,22,(x,y,a)=>`<rect x="${x-5}" y="${y-5}" width="11" height="11" rx="2" fill="#fffbe9" stroke="#3b120b" stroke-width="1.5" transform="rotate(${a} ${x} ${y})"/>`);
+    if(has(/thịt|bằm|băm/))many(8,24,(x,y)=>`<circle cx="${x}" cy="${y}" r="${3.6+R()*1.8}" fill="#b5775a" stroke="#7a4630" stroke-width="1.2"/>`);
+    if(has(/tép|tôm/))many(5,22,(x,y,a)=>`<path d="M${x-5} ${y+3}q0-9 9-7" stroke="#f2714f" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`);
+    green(5,24);return s;
+  }
+  s+=`<circle cx="50" cy="50" r="48" fill="#fff" ${K}/><circle cx="50" cy="50" r="40" fill="none" stroke="${d.t=='rau'?'#1d7044':'#d2361f'}" stroke-width="2.5"/>`;
+  if(d.t=='rau'){
+    const c=has(/giá/)?['#fff3cf','#e6d79a','#4c9a4a']:has(/su su|bắp cải|dưa/)?['#c9e39a','#9cc765','#6fa848']:['#3f9b4f','#1d7044','#6db95a'];
+    if(has(/đậu que|đậu cô ve|đậu đũa/))many(24,24,(x,y,a,i)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-10} ${y}h20" stroke="#1d5c2c" stroke-width="7" stroke-linecap="round"/><path d="M${x-10} ${y}h20" stroke="${i%2?'#57a844':'#3f9238'}" stroke-width="4.6" stroke-linecap="round"/></g>`);
+    else if(has(/bắp cải/))many(13,22,(x,y,a,i)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-14} ${y+2}q2-13 14-12t14 10q-5 9-14 8t-14-6Z" fill="${['#e3efb4','#cfe39a','#f1f6d2'][i%3]}" stroke="#8fb35a" stroke-width="1.6"/><path d="M${x} ${y+7}v-14M${x} ${y+2}l-7-5M${x} ${y+2}l7-5" stroke="#fbfdf0" stroke-width="2" fill="none"/></g>`);
+    else if(has(/cải/)&&has(/luộc/))[...Array(9)].forEach((_,i)=>{const y=27+i*5.6,k=i%2?1:-1;s+=`<g transform="translate(50 ${y}) scale(${k} 1)"><path d="M-24 0q14-3 28 0" stroke="#dcecb6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-24 0q14-3 28 0" stroke="#a9cd74" stroke-width="1.6" fill="none"/><path d="M2-1q10-10 24-2q-6 11-24 6Z" fill="${i%3?'#2f8544':'#1f6636'}" stroke="#164a27" stroke-width="1.2"/></g>`});
+    else if(has(/su su/))many(34,24,(x,y,a,i)=>`<path d="M${x-10} ${y}q10-3 20 0" stroke="${['#dff0b5','#b7da7f','#c9e597','#9cc765'][i%4]}" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`);
+    else many(26,23,(x,y,a,i)=>`<path d="M${x-13} ${y}q7-9 13 0t13 0" stroke="${c[i%3]}" stroke-width="${i%3==1?6:4.5}" fill="none" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`);
+    if(has(/tỏi|xào/))many(6,22,(x,y)=>`<circle cx="${x}" cy="${y}" r="2.8" fill="#fff5d6" stroke="#c79a45" stroke-width="1"/>`);return s;
+  }
+  const sauce=f=>s+=`<path d="M20 48q2-26 30-27t31 25q1 28-29 32T20 48Z" fill="${f}"/>`;
+  const grid=(f,P=[[33,36],[55,33],[70,49],[29,56],[49,53],[63,68],[42,71]])=>P.forEach(([x,y],i)=>s+=f(x+R()*3,y+R()*3,R()*40-20,i));
+  if(has(/^thịt.*(bằm|băm|xay).*(cà|sốt)/)){sauce('#d8432a');many(34,24,(x,y)=>`<circle cx="${x}" cy="${y}" r="${3+R()*2.4}" fill="${R()<.5?'#9c5636':'#b86c47'}" stroke="#6b3019" stroke-width="1"/>`);many(7,22,(x,y,a)=>`<path d="M${x-5} ${y}q5-6 10 0q-5 4-10 0" fill="#f4664a" transform="rotate(${a} ${x} ${y})"/>`)}
+  else if(has(/^thịt.*luộc/)){s+='<g transform="translate(50 52) scale(.78) translate(-50 -54)">';[...Array(7)].forEach((_,i)=>{s+=`<g transform="rotate(${-54+i*18} 50 86)"><rect x="42" y="24" width="16" height="38" rx="4" fill="#f3d9c6" ${K}/><path d="M44 27h12" stroke="#c98d5b" stroke-width="4"/><path d="M44 37h12M44 53h12" stroke="#c07e6b" stroke-width="5"/><path d="M44 45h12" stroke="#fffaf2" stroke-width="5"/></g>`});[[24,66],[31,76],[76,66],[69,76]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="7" fill="#d9efb0" stroke="#3f9238" stroke-width="2.4"/><path d="M${x-2} ${y}h4" stroke="#8fbf5a" stroke-width="2" stroke-linecap="round"/>`);s+=`<circle cx="50" cy="74" r="12" fill="#fff" ${K}/><circle cx="50" cy="74" r="8.5" fill="#b5601c"/><path d="M45 73l4 1M52 77l3-2M51 70l2 1" stroke="#d2361f" stroke-width="2.4" stroke-linecap="round"/></g>`;return s}
+  else if(has(/^chả.*(rim|cà)/)){sauce('#dc4a2e');grid((x,y,a)=>`<g transform="rotate(${a*2} ${x} ${y})"><circle cx="${x}" cy="${y}" r="10" fill="#e0a06c" ${K}/><circle cx="${x}" cy="${y}" r="7.4" fill="#f8dfc8"/><circle cx="${x-2}" cy="${y-2}" r="1" fill="#d9a987"/><circle cx="${x+3}" cy="${y+1}" r="1" fill="#d9a987"/></g>`);many(6,24,(x,y,a)=>`<path d="M${x-6} ${y}q6-7 12 0q-6 5-12 0" fill="#f4664a" stroke="#9c2512" stroke-width="1" transform="rotate(${a} ${x} ${y})"/>`)}
+  else if(has(/lòng|mề/)){[[33,34],[58,30],[72,48],[28,56],[50,50],[66,68],[42,72]].forEach(([x,y])=>s+=`<g transform="rotate(${R()*160} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="11" ry="8.5" fill="#d3e89c" stroke="#4f8f35" stroke-width="2.4"/><ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#f0f7d3"/></g>`);[[46,36],[62,42],[38,46],[58,60],[34,66],[52,66]].forEach(([x,y])=>s+=`<g transform="rotate(${R()*160} ${x} ${y})"><path d="M${x-9} ${y+3}q0-10 9-10t9 10q-9 5-18 0Z" fill="#93503a" ${K}/><path d="M${x-4} ${y-3}l3 6M${x+1} ${y-5}l3 7" stroke="#d99a80" stroke-width="1.8"/></g>`)}
+  else if(has(/basa|cá lóc|cá hú|cá.*kho/)){s=`<circle cx="50" cy="50" r="48" fill="#8a4a2b" ${K}/><path d="M3 44h-4v12h4M97 44h4v12h-4" fill="#6d361d" ${K}/><circle cx="50" cy="50" r="40" fill="#5e2d17" ${K}/><circle cx="50" cy="50" r="37" fill="#a3501c"/>`;[[36,38,-15],[63,40,20],[50,64,4]].forEach(([x,y,a])=>s+=`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-15} ${y+3}q0-15 15-15t15 15q-4 9-15 9t-15-9Z" fill="#d98c3f" ${K}/><path d="M${x-10} ${y+2}q0-9 10-9t10 9" fill="none" stroke="#f3c587" stroke-width="3"/><circle cx="${x}" cy="${y+1}" r="3" fill="#fff3df" stroke="#7a3d15" stroke-width="1.4"/></g>`);many(22,34,(x,y)=>`<circle cx="${x}" cy="${y}" r="1.2" fill="#2a120a"/>`);many(3,26,(x,y,a)=>`<path d="M${x-5} ${y}q5-4 10 1" stroke="#e5402a" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`)}
+  else if(has(/^trứng cút/)){sauce('#a8551f');grid((x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="7.5" fill="#f0c48c" ${K} transform="rotate(${a} ${x} ${y})"/><path d="M${x-4} ${y-3}q3-3 6-1" stroke="#fff" stroke-width="2" fill="none"/>`)}
+  else if(has(/^trứng/)){s+=`<path d="M18 52q-2-22 22-28t38 10q12 24-8 36t-38 6Q20 70 18 52Z" fill="#ffc733" ${K}/><path d="M36 27l-6 47M54 23l-4 55M70 29l-4 43" stroke="#d98c12" stroke-width="2.6"/>`;many(9,25,(x,y)=>`<circle cx="${x}" cy="${y}" r="2.8" fill="#b5611f"/>`)}
+  else if(has(/đậu.*(sả|chiên|rán)/)&&!has(/cà/)){grid((x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-9.5}" y="${y-8.5}" width="19" height="17" rx="3" fill="#f0b04a" ${K}/><path d="M${x-6} ${y-4}h12" stroke="#ffdf9a" stroke-width="3" stroke-linecap="round"/></g>`);many(16,27,(x,y,a)=>`<path d="M${x-3} ${y}h6" stroke="${R()<.4?'#d2361f':'#fff0b0'}" stroke-width="2.6" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`)}
+  else if(has(/đậu/)){sauce('#e4502f');grid((x,y,a,i)=>`<rect x="${x-9}" y="${y-8}" width="18" height="16" rx="3" fill="#ffe2a0" ${K} transform="rotate(${a} ${x} ${y})"/>`+(has(/nhồi/)?`<circle cx="${x}" cy="${y}" r="4.5" fill="#a65a35"/>`:''))}
+  else if(has(/^cá(?!nh)/)){sauce(has(/cà/)?'#e4502f':'#a8551f');[[38,-12],[62,-12]].forEach(([y,a])=>s+=`<g transform="rotate(${a} 50 ${y})"><path d="M18 ${y}q16-15 42-5l14-8-3 13 3 13-14-8q-26 10-42-5Z" fill="#8fa6b5" ${K}/><path d="M34 ${y-7}q5 7 0 14" stroke="#3b120b" stroke-width="2" fill="none"/><circle cx="27" cy="${y-2}" r="2.2" fill="#3b120b"/><path d="M42 ${y}h16" stroke="#dfe8ec" stroke-width="3" stroke-linecap="round"/></g>`)}
+  else if(has(/tôm|tép/)){grid((x,y,a)=>`<path d="M${x-8} ${y+6}q-2-15 9-15q9 1 6 8" stroke="#f2714f" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(${a*4} ${x} ${y})"/><path d="M${x-6} ${y+2}l5 2M${x-3} ${y-5}l4 4" stroke="#b93a1c" stroke-width="1.6" transform="rotate(${a*4} ${x} ${y})"/>`)}
+  else if(has(/cánh gà|đùi/)){sauce('#c9741f');grid((x,y,a)=>`<g transform="rotate(${a*3} ${x} ${y})"><path d="M${x-14} ${y+4}q-2-13 11-11l13-3q6 3 1 8l-10 6q-9 8-15 0Z" fill="#c9661c" ${K}/><path d="M${x-7} ${y-1}q4-3 8-2" stroke="#ffc98a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`,[[36,34],[64,38],[34,60],[62,66]])}
+  else if(has(/chả|nem|cuốn|cuộn|lá lốt/)){[30,43,56,69].forEach(y=>s+=`<rect x="27" y="${y-6}" width="46" height="11.5" rx="5.5" fill="#2f6b3c" ${K}/><path d="M34 ${y-1}h30" stroke="#6aa05a" stroke-width="2" stroke-dasharray="7 4"/>`)}
+  else{sauce(has(/kho/)?'#a8551f':'#d99a4e');grid((x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-10}" y="${y-8}" width="20" height="16" rx="4" fill="${has(/gà/)?'#f0bd74':'#a8481f'}" ${K}/><path d="M${x-7} ${y-1}h14" stroke="#ffe0bd" stroke-width="3.4"/></g>`);
+    if(has(/trứng/))[[36,60],[64,40]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="12" ry="10" fill="#fff5dc" ${K}/><circle cx="${x}" cy="${y}" r="5.5" fill="#f7a81e"/>`);if(has(/ớt/))many(5,22,(x,y,a)=>`<path d="M${x-5} ${y}q5-4 10 1" stroke="#d2361f" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`)}
+  if(has(/sả/)&&has(/gà/))many(6,25,(x,y)=>`<circle cx="${x}" cy="${y}" r="2.8" fill="#f5f0c4" stroke="#a9b04e" stroke-width="1.3"/>`);
+  green(6);return s;
+}
+/* ảnh tự chụp nếu có, không thì hình vẽ */
+const pic=d=>PH[d.id]?`<img src="${esc(PH[d.id])}" alt="${esc(d.n)}">`:`<svg viewBox="-2 -2 104 104" role="img" aria-label="${esc(d.n)}">${art(d)}</svg>`;
+
+/* ---------- máy gacha ---------- */
+const NS='http://www.w3.org/2000/svg',r=22,CX=180,CY=152,RR=119-r,FL=227-r,cols=['#d2361f','#1d7044','#2b6cb0','#ffc733','#ff8f6b'];
+const cap=(c,q=r)=>{const g=document.createElementNS(NS,'g');g.innerHTML=`<circle r="${q}" fill="${c}"/><path d="M${-q} 0a${q} ${q} 0 0 1 ${2*q} 0Z" fill="#fff"/><path d="M${-q} 0H${q}" stroke="#3b120b" stroke-width="4"/><circle r="${q}" fill="none" stroke="#3b120b" stroke-width="4"/><path d="M${-q*.55} ${-q*.4}q${q*.2} ${-q*.3} ${q*.5} ${-q*.3}" stroke="#ffd9cf" stroke-width="4" fill="none" stroke-linecap="round"/>`;return g};
+const B=Array.from({length:17},(_,i)=>{const g=cap(cols[i%5]);$('balls').append(g);return{g,x:110+(i%4)*46,y:60+Math.floor(i/4)*34,vx:0,vy:0,a:i*67}});
+function phys(shake){
+  for(const b of B){b.vy+=.55;if(shake){b.vx+=(Math.random()-.5)*5;b.vy-=Math.random()*3.2}b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;b.a+=b.vx*2.4}
+  for(let k=0;k<4;k++){
+    for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const p=B[i],q=B[j],dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||.01;if(l<2*r){const m=(2*r-l)/2,nx=dx/l,ny=dy/l,v=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;p.x-=nx*m;p.y-=ny*m;q.x+=nx*m;q.y+=ny*m;if(v<0){p.vx+=nx*v*.6;p.vy+=ny*v*.6;q.vx-=nx*v*.6;q.vy-=ny*v*.6}}}
+    for(const b of B){const dx=b.x-CX,dy=b.y-CY,l=Math.hypot(dx,dy);if(l>RR){const nx=dx/l,ny=dy/l,v=b.vx*nx+b.vy*ny;b.x=CX+nx*RR;b.y=CY+ny*RR;if(v>0){b.vx-=1.4*v*nx;b.vy-=1.4*v*ny}}if(b.y>FL){b.y=FL;b.vy*=-.3;b.vx*=.8}}
+  }
+}
+const show=()=>B.forEach(b=>b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.a.toFixed(0)})`));
+for(let i=0;i<500;i++)phys(false);show();
+let run=0;function roll(ms){const end=performance.now()+ms,stop=end+1300,id=++run;const f=n=>{if(id!=run)return;phys(n<end);show();if(n<stop)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function mouth(o){const h=6+o*24;$('mouth').setAttribute('d',`M136 ${370}q44 ${14*(1-o)+4} 88 0q4 ${h} -14 ${h+8}q-30 ${10*o+4} -60 0q-18 -8 -14 ${-h-8}Z`);$('tong').setAttribute('d',o>.4?`M156 ${376+h}q24 -14 48 0q-24 8 -48 0Z`:'')}
+mouth(0);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tw=(ms,f)=>new Promise(ok=>{const t0=performance.now(),s=n=>{const k=Math.min(1,Math.max(0,(n-t0)/ms));f(k);k<1?requestAnimationFrame(s):ok()};requestAnimationFrame(s)});
+
+/* ---------- chọn mâm vừa tiền ---------- */
+function deal(keep){
+  const A=D().filter(d=>d.on),old=new Set(S.log.filter(l=>l.d>=day(3)&&l.d<day()).flatMap(l=>l.m.map(d=>d.n)));
+  const now=new Set(cur.map(d=>d.id)),slots=S.n==3?[['man'],['rau'],['canh']]:[['man'],['rau','canh']];
+  const KW=['cà chua','trứng','đậu hũ','tép','thịt heo xay','thịt ba chỉ','cá '],has=(d,k)=>(d.n+' '+d.i).toLowerCase().includes(k),clash=m=>m.some((a,i)=>m.some((b,j)=>j>i&&KW.some(k=>has(a,k)&&has(b,k))));
+  const pools=slots.map((t,i)=>keep[i]?[keep[i]]:A.filter(d=>t.includes(d.t)));
+  const tryit=f=>{const P=pools.map((p,i)=>keep[i]?p:p.filter(f)),rest=P.slice(1);
+    const fill=(k,left)=>k==rest.length?[[]]:rest[k].filter(d=>d.p<=left).flatMap(d=>fill(k+1,left-d.p).map(x=>[d,...x]));
+    for(const ok of[m=>!clash(m),()=>true]){const all=P[0].map(m=>fill(0,S.b-m.p).map(x=>[m,...x]).filter(ok)).filter(a=>a.length);if(all.length)return pick(pick(all))}return null};
+  return tryit(d=>!old.has(d.n)&&!now.has(d.id))||tryit(d=>!now.has(d.id))||tryit(()=>true);
+}
+let cur=[],lock=[],busy=false,view='spin';
+const none=()=>`Chưa có mâm ${S.n} món nào vừa ${S.b}k. Thử tăng tiền hoặc thêm món rẻ hơn.`;
+function warn(t){$('warn').textContent=t||'';$('warn').hidden=!t}
+async function spin(){
+  if(busy)return;warn();cur=[];const m=deal([]);if(!m){warn(none());return}
+  busy=true;$('go').disabled=true;$('outs').textContent='';
+  if(!calm){
+    roll(1100);await tw(1000,k=>{const e=1-Math.pow(1-k,3);$('knob').setAttribute('transform',`rotate(${e*720} 180 312)`);$('eyes').setAttribute('transform',`translate(0 ${Math.sin(k*30)*3})`)});
+    const xs=m.length==3?[84,276,180]:[118,242];
+    for(let i=0;i<m.length;i++){const g=cap(T[m[i].t][1],24);await tw(140,k=>mouth(k));$('outs').append(g);
+      await tw(430,k=>{const x=180+(xs[i]-180)*k,y=388+(424-388)*k-Math.sin(k*Math.PI)*34;g.setAttribute('transform',`translate(${x} ${y}) rotate(${(xs[i]-180)*k*2}) scale(${.55+.45*Math.min(1,k*2)})`)});await tw(90,k=>mouth(1-k))}
+    await new Promise(ok=>setTimeout(ok,260));
+  }
+  cur=m;lock=m.map(()=>false);result(m.map(()=>true));$('outs').textContent='';busy=false;$('go').disabled=false;
+}
+
+/* ---------- mâm kết quả ---------- */
+const POS={2:[[36,38,47],[65,64,45]],3:[[34,33,42],[70,40,38],[45,71,41]]};
+function tray(m,fresh){
+  let k=0;$('tray').innerHTML=`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="106" rx="98" ry="94" fill="#c98a00" opacity=".5"/><circle cx="100" cy="100" r="96" fill="#c9d0d3" stroke="#3b120b" stroke-width="4"/><circle cx="100" cy="100" r="85" fill="#e6eaeb" stroke="#9aa5a9" stroke-width="2"/><path d="M35 72a72 72 0 0 1 50-42" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>${m.length==3?'<g transform="translate(152 140)"><circle r="21" fill="#fff" stroke="#3b120b" stroke-width="2.4"/><circle r="15" fill="#fffdf4" stroke="#d9cba6" stroke-width="1.5"/><path d="M-7-3l4 2M2-7l3 3M4 4l-4 2M-5 7l3-2" stroke="#d9cba6" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(30 122) scale(.85)">':'<g transform="translate(142 56)"><circle r="25" fill="#fff" stroke="#3b120b" stroke-width="2.4"/><circle r="18" fill="#fffdf4" stroke="#d9cba6" stroke-width="1.5"/><path d="M-9-3l5 2M2-9l3 4M6 4l-5 2M-6 9l4-3" stroke="#d9cba6" stroke-width="2.2" stroke-linecap="round"/></g><g transform="translate(58 140)">'}<circle r="14" fill="#fff" stroke="#3b120b" stroke-width="2.4"/><circle r="9" fill="#9a4a16"/><path d="M-4-2l5 1M0 4l4-2" stroke="#d2361f" stroke-width="2.6" stroke-linecap="round"/></g></svg>`+
+  m.map((d,i)=>{const[x,y,w]=POS[m.length][i];return`<div class="d${fresh[i]&&!calm?' new':''}" style="left:${x}%;top:${y}%;width:${w}%;--c:${T[d.t][1]};--t:${(fresh[i]?k++:0)*.22+.15}s">${pic(d)}<i></i><i></i></div>`}).join('');
+}
+function money(m,b){const s=total(m);$('st').textContent=s==b?`Hết đúng ${s}k`:s<b?`Hết ${s}k, còn dư ${b-s}k`:`Hết ${s}k, vượt ${s-b}k`;$('bar').innerHTML=m.map(d=>`<i style="width:${d.p/Math.max(b,s)*100}%;--c:${T[d.t][1]}"></i>`).join('')}
+function rows(){$('rows').innerHTML=cur.map((d,i)=>`<div class="it"><div><b>${esc(d.n)}</b><button class="how" data-h="${i}">Cách nấu</button></div><span class="pr">${d.p}k</span><button class="keep" data-i="${i}" aria-pressed="${lock[i]}">${lock[i]?'Đã giữ':'Giữ lại'}</button></div>`).join('');
+  const k=lock.filter(Boolean).length;$('re').disabled=k==cur.length;$('re').textContent=k&&k<cur.length?`Quay ${cur.length-k} món còn lại`:'Quay lại'}
+function result(fresh){
+  $('res').hidden=false;$('res').scrollTop=0;$('rh').textContent='Mâm tối nay';tray(cur,fresh);money(cur,S.b);rows();
+  $('rows').hidden=$('act1').hidden=false;$('shop').hidden=$('cook').hidden=$('act2').hidden=true;$('rh').focus({preventScroll:true});
+}
+function shop(l){
+  $('res').hidden=false;$('res').scrollTop=0;$('rh').textContent='Đi chợ thôi!';tray(l.m,l.m.map(()=>false));money(l.m,l.b);
+  const M=new Map;l.m.forEach(d=>String(d.i||d.n).split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=x.toLowerCase();if(!M.has(k))M.set(k,x)}));
+  l.x=l.x||[];$('shop').innerHTML=[...M].map(([k,x],i)=>`<label><input type="checkbox" id="b${i}"${l.x.includes(k)?' checked':''}><span>${esc(x)}</span></label>`).join('');
+  [...M].forEach(([k],i)=>$('b'+i).onchange=e=>{l.x=l.x.filter(y=>y!=k);if(e.target.checked)l.x.push(k);save()});
+  $('cook').innerHTML='<h3>Cách nấu</h3>'+l.m.map((d,i)=>`<button data-i="${i}"><span class="th">${pic(d)}</span>${esc(d.n)}</button>`).join('');
+  $('cook').onclick=e=>{const b=e.target.closest('button');if(b){const d=l.m[b.dataset.i];recipe(D().find(y=>y.id==d.id||y.n==d.n)||d)}};
+  $('rows').hidden=$('act1').hidden=true;$('shop').hidden=$('cook').hidden=$('act2').hidden=false;$('rh').focus({preventScroll:true});
+}
+$('rows').onclick=e=>{const h=e.target.closest('.how');if(h){recipe(cur[+h.dataset.h]);return}const b=e.target.closest('.keep');if(b){const i=+b.dataset.i;lock[i]=!lock[i];rows();$('rows').querySelectorAll('.keep')[i].focus({preventScroll:true})}};
+$('re').onclick=()=>{const old=cur,m=deal(cur.map((d,i)=>lock[i]?d:null));if(!m)return;cur=m;tray(cur,m.map((d,i)=>!lock[i]&&d!=old[i]));money(cur,S.b);rows()};
+$('ok').onclick=()=>{const l={d:day(),b:S.b,m:cur.map(({id,n,t,p,i})=>({id,n,t,p,i})),x:[]};S.log=[l,...S.log.filter(y=>y.d!=l.d)].slice(0,60);save();shop(l);home()};
+$('chg').onclick=()=>{$('res').hidden=true;go('spin')};$('x').onclick=()=>{$('res').hidden=true;cur=[]};
+
+/* ---------- các trang ---------- */
+function home(){
+  $('bud').textContent=S.b+'k';$('less').disabled=S.b<=10;$('more').disabled=S.b>=500;$('num').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==S.n));
+  const l=S.log.find(y=>y.d==day());$('today').hidden=!l;if(l)$('today').textContent='Xem mâm đã chốt tối nay';
+}
+function menu(){
+  const A=D();$('mnote').textContent=`${A.filter(d=>d.on).length} món đang có trong máy, tính cho 2 người, giá ước chừng. Chạm vào món để xem cách nấu, gạt tắt món không muốn quay trúng.`;
+  $('list').innerHTML=Object.keys(T).map(t=>{const a=A.filter(d=>d.t==t);return a.length?`<h3 class="ty" style="--c:${T[t][1]}">${T[t][0]}</h3>`+a.map(d=>`<div class="row${d.on?'':' off'}"><button data-e="${d.id}"><span class="th">${pic(d)}</span><span>${esc(d.n)}<small>${d.m?d.m+' phút':esc(d.i)}</small></span></button><span class="pr">${d.p}k</span><button class="sw" role="switch" data-s="${d.id}" aria-checked="${d.on}" aria-label="Cho ${esc(d.n)} vào máy"><i></i></button></div>`).join(''):''}).join('');
+}
+function log(){$('days').innerHTML=S.log.length?S.log.map((l,i)=>`<div class="day"><b>${l.d==day()?'Hôm nay':l.d==day(1)?'Hôm qua':l.d.split('-').reverse().join('/')}</b><b class="pr">${total(l.m)}k</b><span>${esc(l.m.map(d=>d.n).join(', '))}</span></div>`).join(''):'<p>Chưa có bữa nào. Quay một mâm rồi bấm “Chốt, đi chợ!” là bữa đó hiện ở đây.</p>'}
+function go(v){view=v;for(const k of['spin','menu','log'])$(k).hidden=k!=v;$('res').hidden=$('form').hidden=$('rec').hidden=true;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({spin:home,menu,log})[v]()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)go(b.dataset.v)};
+$('num').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){S.n=+b.dataset.n;save();warn();home()}};
+const bud=k=>()=>{if(!busy){S.b=Math.min(500,Math.max(10,S.b+k));save();warn();home()}};$('less').onclick=bud(-5);$('more').onclick=bud(5);
+$('go').onclick=$('knob').onclick=spin;
+$('today').onclick=()=>{const l=S.log.find(y=>y.d==day());if(l&&!busy)shop(l)};
+
+/* ---------- công thức ---------- */
+let now=null;const phs=()=>{try{localStorage.setItem('gacha-com-anh',JSON.stringify(PH));return true}catch(e){return false}};
+function recipe(d){
+  if(!d)return;now=d;$('rec').hidden=false;$('rec').scrollTop=0;$('rp').innerHTML=pic(d);$('rn').textContent=d.n;
+  $('rf').innerHTML=(d.m?['2 người',d.m+' phút','khoảng '+d.p+'k']:['khoảng '+d.p+'k']).map(x=>`<span>${esc(x)}</span>`).join('');
+  $('ri').innerHTML=String(d.i||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x[0].toUpperCase()+x.slice(1))}</li>`).join('');
+  $('rgw').hidden=!d.g;$('rg').textContent=d.g?d.g[0].toUpperCase()+d.g.slice(1)+'.':'';
+  $('rs').innerHTML=(d.s||[]).map(x=>`<li><span>${esc(x)}</span></li>`).join('');$('rno').hidden=!!(d.s&&d.s.length);
+  const mine=D().some(y=>y.id==d.id);$('redit').hidden=!mine;$('ph').closest('.pbtn').hidden=!mine;$('pht').textContent=PH[d.id]?'Đổi ảnh khác':'Thay bằng ảnh tớ chụp';$('phx').hidden=!PH[d.id];$('phm').hidden=true;$('rn').focus({preventScroll:true});
+}
+function refresh(){if(!$('menu').hidden)menu();if(!$('res').hidden){if(!$('shop').hidden){const l=S.log.find(y=>y.d==day());if(l){const x=$('res').scrollTop;shop(l);$('res').scrollTop=x}}else tray(cur,cur.map(()=>false))}}
+$('rx').onclick=()=>{$('rec').hidden=true;refresh()};$('redit').onclick=()=>form(D().find(d=>d.id==now.id));
+$('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const d=now,u=URL.createObjectURL(f),fail=t=>{$('phm').textContent=t;$('phm').hidden=false};
+  try{const im=new Image;im.src=u;await im.decode();const z=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=420;c.getContext('2d').drawImage(im,(im.naturalWidth-z)/2,(im.naturalHeight-z)/2,z,z,0,0,420,420);const old=PH[d.id];PH[d.id]=c.toDataURL('image/jpeg',.78);
+    if(!phs()){if(old)PH[d.id]=old;else delete PH[d.id];fail('Máy hết chỗ lưu ảnh. Bỏ bớt ảnh món khác rồi thử lại.');return}recipe(d)}catch(x){fail('Không đọc được ảnh này. Thử ảnh JPG hoặc PNG.')}finally{URL.revokeObjectURL(u)}};
+$('phx').onclick=()=>{delete PH[now.id];phs();recipe(now)};
+
+/* ---------- thêm, sửa món ---------- */
+let ed=null;
+function form(d){ed=d?d.id:null;$('fh').textContent=d?'Sửa món':'Thêm món mới';$('fn').value=d?d.n:'';$('ft').value=d?d.t:'man';$('fp').value=d?d.p:'';$('fi').value=d?d.i:'';$('fs').value=d?(d.s||[]).join('\n'):'';$('fd').hidden=!d;$('form').hidden=false;if(!d)$('fn').focus()}
+$('add').onclick=()=>form();$('fc').onclick=()=>$('form').hidden=true;
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)recipe(D().find(d=>d.id==b.dataset.e));else{const id=b.dataset.s,d=own().find(y=>y.id==id);d.on=!d.on;save();menu();$('list').querySelector(`[data-s="${id}"]`).focus({preventScroll:true})}};
+$('form').onsubmit=e=>{e.preventDefault();const n=$('fn').value.trim(),p=Math.round(+$('fp').value);if(!n||!(p>0))return;const A=own(),v={n,t:$('ft').value,p,i:$('fi').value.trim(),s:$('fs').value.split('\n').map(x=>x.trim()).filter(Boolean)},d=A.find(y=>y.id==ed);d?Object.assign(d,v):A.push({id:'u'+Date.now(),on:true,...v});save();$('form').hidden=true;menu();if(d&&!$('rec').hidden)recipe(d)};
+$('fd').onclick=()=>{S.dishes=own().filter(d=>d.id!=ed);delete PH[ed];phs();save();$('form').hidden=$('rec').hidden=true;menu()};
+
+const F=['fn','ft','fp','fi','fs'];
+const boot=s=>{go(s?.view||'spin');if(s?.form){form(D().find(d=>d.id==s.form.ed));F.forEach((i,k)=>$(i).value=s.form.v[k])}};
+boot();
+/* xin trình duyệt giữ dữ liệu lâu dài, và bật chế độ dùng không cần mạng */
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
